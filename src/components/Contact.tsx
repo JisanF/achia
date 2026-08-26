@@ -3,7 +3,7 @@ import { Phone, MessageCircle, MapPin, Mail, Clock } from 'lucide-react';
 import { useReveal } from '@/hooks';
 
 const MAPS_EMBED =
-  'https://www.google.com/maps/@22.8134826,89.5634354,3a,75y,351.99h,89.46t/data=!3m7!1e1!3m5!1syDBA1EJjnJxxNixG4RFQrw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0.5404789899081948%26panoid%3DyDBA1EJjnJxxNixG4RFQrw%26yaw%3D351.99373794520017!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MDgyMy4wIKXMDSoASAFQAw%3D%3D&output=embed';
+  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3677.371987515228!2d89.5634354!3d22.8134826!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjLCsDQ4Jz myOC41Ik4gODnCsDMzJzQ4LjQiRQ!5e0!3m2!1sen!2sbd!4v1680000000000!5m2!1sen!2sbd';
 
 export function Contact() {
   const { ref, visible } = useReveal<HTMLDivElement>();

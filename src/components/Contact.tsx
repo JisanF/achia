@@ -1,10 +1,13 @@
 import { BUSINESS } from '@/data';
-import { Phone, MessageCircle, MapPin, Mail, Clock } from 'lucide-react';
+import { Phone, MessageCircle, MapPin, Mail, Clock, ExternalLink } from 'lucide-react';
 import { useReveal } from '@/hooks';
 
-// Zero-cost public Google Maps embed URL (No API Key or GCP Billing required)
-const MAPS_EMBED = 
-  'https://www.google.com/maps/embed?pb=!1m0!1m4!1m3!1d3677.371987515228!2d89.5634354!3d22.8134826!2m1!1e3!3m2!1sBD!2sen!4v1710000000000!5m2!1sBD!2sen';
+// Valid embed URL for the iframe view
+const MAPS_EMBED_URL =
+  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d919.342996878807!2d89.5634354!3d22.8134826!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjLCsDQ4JzQ4LjUiTiA4OcKwMzMnNDguNCJF!5e0!3m2!1sen!2sbd';
+
+// Permanent short link for external app navigation
+const GOOGLE_MAPS_SHORT_LINK = 'https://maps.app.goo.gl/zC6E3wVRUkc52qjf9';
 
 export function Contact() {
   const { ref, visible } = useReveal<HTMLDivElement>();
@@ -83,8 +86,8 @@ export function Contact() {
                 </span>
                 <div>
                   <div className="text-sm font-semibold text-white">ঠিকানা</div>
-                  <a href={BUSINESS.mapsUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-white/60 transition-colors hover:text-gold-300">{BUSINESS.addressBn}</a>
-                  <a href={BUSINESS.mapsUrl} target="_blank" rel="noopener noreferrer" className="block text-xs text-white/40 transition-colors hover:text-gold-300">{BUSINESS.addressEn}</a>
+                  <a href={GOOGLE_MAPS_SHORT_LINK} target="_blank" rel="noopener noreferrer" className="text-sm text-white/60 transition-colors hover:text-gold-300">{BUSINESS.addressBn}</a>
+                  <a href={GOOGLE_MAPS_SHORT_LINK} target="_blank" rel="noopener noreferrer" className="block text-xs text-white/40 transition-colors hover:text-gold-300">{BUSINESS.addressEn}</a>
                 </div>
               </div>
 
@@ -125,17 +128,29 @@ export function Contact() {
             </div>
           </div>
 
-          {/* Map */}
-          <div className="min-h-[350px] overflow-hidden rounded-3xl border border-white/10 shadow-xl lg:col-span-3">
-            <iframe
-              title="আছিয়া প্রেস 3D অবস্থান"
-              src={MAPS_EMBED}
-              className="h-[350px] w-full lg:h-full"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
+          {/* Map Section with Dual Implementation */}
+          <div className="flex flex-col gap-3 lg:col-span-3">
+            <div className="min-h-[350px] overflow-hidden rounded-3xl border border-white/10 shadow-xl">
+              <iframe
+                title="আছিয়া প্রেস অবস্থান"
+                src={MAPS_EMBED_URL}
+                className="h-[350px] w-full lg:h-full"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+            
+            {/* Native App Launch Button using short link */}
+            <a
+              href={GOOGLE_MAPS_SHORT_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 py-3 text-sm font-medium text-white shadow-md transition-all hover:bg-white/10"
+            >
+              Google Maps App-এ সরাসরি দেখুন <ExternalLink className="h-4 w-4" />
+            </a>
           </div>
         </div>
       </div>

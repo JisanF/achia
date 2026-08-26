@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background-color: #fbbf24;
+    color: #1e3a8a;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-br from-gold-400 to-gold-500 px-7 py-3.5 text-base font-bold text-ink-950 shadow-glow-gold transition-all duration-300 hover:from-gold-300 hover:to-gold-400 hover:shadow-lg active:scale-95;
+  }
+  .btn-emerald {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-br from-emerald2-400 to-emerald2-600 px-7 py-3.5 text-base font-bold text-white shadow-glow-emerald transition-all duration-300 hover:from-emerald2-300 hover:to-emerald2-500 hover:shadow-lg active:scale-95;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/40 bg-white/5 px-7 py-3.5 text-base font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:border-white hover:bg-white/10 active:scale-95;
+  }
+  .section-eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full bg-royal-100 px-4 py-1.5 text-sm font-semibold text-royal-700;
+  }
+  .glass-card {
+    @apply rounded-3xl border border-white/60 bg-white/70 shadow-card backdrop-blur-md;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .reveal {
+    opacity: 0;
+  }
+  .reveal.is-visible {
+    animation: fade-up 0.7s ease-out forwards;
+  }
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .bg-dots {
+    background-image: radial-gradient(rgba(30, 58, 138, 0.08) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .text-gradient-gold {
+    background: linear-gradient(90deg, #fbbf24, #f59e0b, #fbbf24);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

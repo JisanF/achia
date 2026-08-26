@@ -1,0 +1,83 @@
+import { BUSINESS } from '@/data';
+import { Printer, Phone, MessageCircle, MapPin, Mail } from 'lucide-react';
+
+export function Footer() {
+  return (
+    <footer className="relative overflow-hidden bg-ink-950 border-t border-white/10">
+      <div className="container-x py-14">
+        <div className="grid gap-10 md:grid-cols-3">
+          {/* Brand */}
+          <div>
+            <div className="flex items-center gap-3">
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-royal-400 to-ink-600">
+                <Printer className="h-6 w-6 text-white" />
+              </span>
+              <div>
+                <div className="text-lg font-bold text-white">{BUSINESS.nameBn}</div>
+                <div className="text-xs text-gold-300">{BUSINESS.nameEn}</div>
+              </div>
+            </div>
+            <p className="mt-4 text-sm leading-relaxed text-white/50">
+              খুলনায় মানসম্মত ও দ্রুততম সময়ের সকল প্রকার ডিজিটাল ও অফসেট প্রিন্টিং সেবা।
+              আপনার ব্যবসার সেরা প্রচারের আস্থার ঠিকানা।
+            </p>
+          </div>
+
+          {/* Quick links */}
+          <div>
+            <h4 className="text-sm font-bold uppercase tracking-wider text-white/80">দ্রুত লিংক</h4>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {[
+                { id: 'services', bn: 'সেবাসমূহ' },
+                { id: 'about', bn: 'আমাদের সম্পর্কে' },
+                { id: 'contact', bn: 'যোগাযোগ' },
+              ].map((l) => (
+                <li key={l.id}>
+                  <button
+                    onClick={() => document.getElementById(l.id)?.scrollIntoView({ behavior: 'smooth' })}
+                    className="text-white/50 transition-colors hover:text-gold-300"
+                  >
+                    {l.bn}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div>
+            <h4 className="text-sm font-bold uppercase tracking-wider text-white/80">যোগাযোগ</h4>
+            <ul className="mt-4 space-y-3 text-sm">
+              <li className="flex items-start gap-3 text-white/50">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-royal-400" />
+                <a href={BUSINESS.mapsUrl} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-gold-300">{BUSINESS.addressBn}</a>
+              </li>
+              <li className="flex items-center gap-3">
+                <Phone className="h-4 w-4 shrink-0 text-emerald2-400" />
+                <a href={`tel:${BUSINESS.phoneTel}`} className="text-white/50 hover:text-white">{BUSINESS.phoneDisplay}</a>
+              </li>
+              <li className="flex items-center gap-3">
+                <Mail className="h-4 w-4 shrink-0 text-gold-400" />
+                <a href={`mailto:${BUSINESS.email}`} className="text-white/50 hover:text-white">{BUSINESS.email}</a>
+              </li>
+              <li className="flex items-center gap-3">
+                <MessageCircle className="h-4 w-4 shrink-0 text-emerald2-400" />
+                <a href={BUSINESS.whatsappUrl} target="_blank" rel="noopener noreferrer" className="text-white/50 hover:text-white">
+                  WhatsApp: {BUSINESS.whatsapp}
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Bottom */}
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 sm:flex-row">
+          <p className="text-sm text-white/40">
+            © {new Date().getFullYear()} {BUSINESS.nameBn} ({BUSINESS.nameEn})। সর্বস্বত্ব সংরক্ষিত।
+          </p>
+          <p className="text-xs text-white/30">খুলনা, বাংলাদেশ 🇧🇩</p>
+        </div>
+      </div>
+    </footer>
+  );
+}

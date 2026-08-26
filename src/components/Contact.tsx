@@ -2,8 +2,9 @@ import { BUSINESS } from '@/data';
 import { Phone, MessageCircle, MapPin, Mail, Clock } from 'lucide-react';
 import { useReveal } from '@/hooks';
 
+// Updated embed link directly targeting the Street View panorama (yDBA1EJjnJxxNixG4RFQrw)
 const MAPS_EMBED =
-  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3677.371987515228!2d89.5634354!3d22.8134826!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjLCsDQ4Jz myOC41Ik4gODnCsDMzJzQ4LjQiRQ!5e0!3m2!1sen!2sbd!4v1680000000000!5m2!1sen!2sbd';
+  'https://www.google.com/maps/embed?pb=!4v1710000000000!6m8!1m2!1syDBA1EJjnJxxNixG4RFQrw!2e0!7i13312!8i6656';
 
 export function Contact() {
   const { ref, visible } = useReveal<HTMLDivElement>();
@@ -83,7 +84,7 @@ export function Contact() {
                 <div>
                   <div className="text-sm font-semibold text-white">ঠিকানা</div>
                   <a href={BUSINESS.mapsUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-white/60 transition-colors hover:text-gold-300">{BUSINESS.addressBn}</a>
-                  <a href={BUSINESS.mapsUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-white/40 transition-colors hover:text-gold-300">{BUSINESS.addressEn}</a>
+                  <a href={BUSINESS.mapsUrl} target="_blank" rel="noopener noreferrer" className="block text-xs text-white/40 transition-colors hover:text-gold-300">{BUSINESS.addressEn}</a>
                 </div>
               </div>
 
@@ -125,11 +126,13 @@ export function Contact() {
           </div>
 
           {/* Map */}
-          <div className="overflow-hidden rounded-3xl border border-white/10 shadow-xl lg:col-span-3">
+          <div className="min-h-[350px] overflow-hidden rounded-3xl border border-white/10 shadow-xl lg:col-span-3">
             <iframe
-              title="আছিয়া প্রেস অবস্থান"
+              title="আছিয়া প্রেস 3D অবস্থান"
               src={MAPS_EMBED}
-              className="h-[320px] w-full lg:h-full"
+              className="h-[350px] w-full lg:h-full"
+              style={{ border: 0 }}
+              allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />

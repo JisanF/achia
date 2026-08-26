@@ -2,10 +2,11 @@ import { BUSINESS, FEATURES } from '@/data';
 import { useReveal } from '@/hooks';
 import { MapPin, Phone, Mail, Clock, MessageCircle, ArrowRight } from 'lucide-react';
 
+// Use production-safe Unsplash CDN parameters with explicit cross-origin policy
 const ABOUT_IMG_1 =
-  'https://images.pexels.com/photos/1440504/pexels-photo-1440504.jpeg?auto=compress&cs=tinysrgb&h=650&w=940';
+  'https://images.unsplash.com/photo-1562654501-a0ccc0fc3fb1?auto=format&fit=crop&w=800&q=80';
 const ABOUT_IMG_2 =
-  'https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=compress&cs=tinysrgb&h=650&w=940';
+  'https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=800&q=80';
 
 export function About() {
   const { ref, visible } = useReveal<HTMLDivElement>();
@@ -23,6 +24,7 @@ export function About() {
                   alt="প্রিন্টিং প্রেস"
                   className="h-48 w-full object-cover sm:h-56 lg:h-64"
                   loading="lazy"
+                  crossOrigin="anonymous"
                 />
               </div>
               <div className="mt-8 overflow-hidden rounded-3xl shadow-card">
@@ -31,6 +33,7 @@ export function About() {
                   alt="ভিজিটিং কার্ড"
                   className="h-48 w-full object-cover sm:h-56 lg:h-64"
                   loading="lazy"
+                  crossOrigin="anonymous"
                 />
               </div>
             </div>

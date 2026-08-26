@@ -2,9 +2,8 @@ import { BUSINESS } from '@/data';
 import { Phone, MessageCircle, MapPin, Mail, Clock } from 'lucide-react';
 import { useReveal } from '@/hooks';
 
-// Updated embed link directly targeting the Street View panorama (yDBA1EJjnJxxNixG4RFQrw)
-const MAPS_EMBED =
-  'https://www.google.com/maps/embed?pb=!4v1710000000000!6m8!1m2!1syDBA1EJjnJxxNixG4RFQrw!2e0!7i13312!8i6656';
+const MAPS_EMBED = 
+  'https://www.google.com/maps/embed/v1/streetview?key=YOUR_API_KEY&location=22.8134826,89.5634354&heading=75&pitch=0&fov=90';
 
 export function Contact() {
   const { ref, visible } = useReveal<HTMLDivElement>();

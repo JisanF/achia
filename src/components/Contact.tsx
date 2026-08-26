@@ -2,8 +2,9 @@ import { BUSINESS } from '@/data';
 import { Phone, MessageCircle, MapPin, Mail, Clock } from 'lucide-react';
 import { useReveal } from '@/hooks';
 
+// Zero-cost public Google Maps embed URL (No API Key or GCP Billing required)
 const MAPS_EMBED = 
-  'https://www.google.com/maps/embed/v1/streetview?key=YOUR_API_KEY&location=22.8134826,89.5634354&heading=75&pitch=0&fov=90';
+  'https://www.google.com/maps/embed?pb=!1m0!1m4!1m3!1d3677.371987515228!2d89.5634354!3d22.8134826!2m1!1e3!3m2!1sBD!2sen!4v1710000000000!5m2!1sBD!2sen';
 
 export function Contact() {
   const { ref, visible } = useReveal<HTMLDivElement>();

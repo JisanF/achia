@@ -50,7 +50,7 @@ export function Hero() {
             <div className="mt-8 flex flex-col items-center gap-3 animate-fade-up sm:flex-row lg:justify-start" style={{ animationDelay: '300ms' }}>
               <a href={BUSINESS.whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn-gold w-full sm:w-auto">
                 <MessageCircle className="h-5 w-5" />
-                সরাসরি অর্ডার বা কল করুন
+                সরাসরি অর্ডার করুন
               </a>
               <a href={`tel:${BUSINESS.phoneTel}`} className="btn-outline w-full sm:w-auto">
                 <Phone className="h-5 w-5" />

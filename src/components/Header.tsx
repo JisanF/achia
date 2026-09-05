@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Phone, MessageCircle, Menu, X, Printer, Facebook } from 'lucide-react';
+import { Phone, MessageCircle, Menu, X, Facebook } from 'lucide-react';
 import { BUSINESS } from '@/data';
 
 const NAV = [
@@ -42,8 +42,8 @@ export function Header({ activeId }: { activeId: string }) {
         <div className="flex items-center justify-between gap-4 py-3">
           {/* Logo */}
           <button onClick={() => go('home')} className="group flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-royal-400 to-ink-600 shadow-lg transition-transform group-hover:scale-105">
-              <Printer className="h-6 w-6 text-white" strokeWidth={2.2} />
+            <span className="logo-orbit flex h-12 w-12 items-center justify-center rounded-full bg-white p-0.5 shadow-lg transition-transform group-hover:scale-105">
+              <img src="/profile-logo.svg" alt="আছিয়া প্রেস" className="h-full w-full rounded-full object-cover" />
             </span>
             <span className="text-left leading-tight">
               <span className="block text-lg font-bold text-white">{BUSINESS.nameBn}</span>

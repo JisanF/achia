@@ -1,5 +1,5 @@
 import { BUSINESS } from '@/data';
-import { Printer, Phone, MessageCircle, MapPin, Mail, Facebook } from 'lucide-react';
+import { Phone, MessageCircle, MapPin, Mail, Facebook } from 'lucide-react';
 
 export function Footer() {
   return (
@@ -9,8 +9,8 @@ export function Footer() {
           {/* Brand */}
           <div>
             <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-royal-400 to-ink-600">
-                <Printer className="h-6 w-6 text-white" />
+              <span className="logo-orbit flex h-12 w-12 items-center justify-center rounded-full bg-white p-0.5 shadow-lg">
+                <img src="/profile-logo.svg" alt="আছিয়া প্রেস" className="h-full w-full rounded-full object-cover" />
               </span>
               <div>
                 <div className="text-lg font-bold text-white">{BUSINESS.nameBn}</div>
@@ -108,7 +108,7 @@ export function Footer() {
           <p className="text-sm text-white/40">
             © {new Date().getFullYear()} {BUSINESS.nameBn} ({BUSINESS.nameEn})। সর্বস্বত্ব সংরক্ষিত।
           </p>
-          <p className="text-xs text-white/30">খুলনা, বাংলাদেশ 🇧🇩</p>
+          <p className="text-xs text-white/30">খুলনা, বাংলাদেশ</p>
         </div>
       </div>
     </footer>

@@ -18,6 +18,7 @@ export const BUSINESS = {
   whatsapp: '8801711271896',
   whatsappUrl: 'https://wa.me/8801711271896',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=24+Beni+Babu+Road+Khulna+Bangladesh',
+  facebookUrl: 'https://www.facebook.com/achiapresskhulna',
 } as const;
 
 export interface Service {

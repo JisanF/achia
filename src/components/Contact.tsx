@@ -1,16 +1,15 @@
 import { BUSINESS } from '@/data';
-import { Phone, MessageCircle, MapPin, Mail, Clock, ExternalLink } from 'lucide-react';
+import { Phone, MessageCircle, MapPin, Mail, Clock, ExternalLink, Facebook } from 'lucide-react';
 import { useReveal } from '@/hooks';
 
-// Valid embed URL for the iframe view
 const MAPS_EMBED_URL =
   'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d919.342996878807!2d89.5634354!3d22.8134826!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjLCsDQ4JzQ4LjUiTiA4OcKwMzMnNDguNCJF!5e0!3m2!1sen!2sbd';
 
-// Permanent short link for external app navigation
 const GOOGLE_MAPS_SHORT_LINK = 'https://maps.app.goo.gl/zC6E3wVRUkc52qjf9';
 
 export function Contact() {
   const { ref, visible } = useReveal<HTMLDivElement>();
+  const info = useReveal<HTMLDivElement>();
 
   return (
     <section id="contact" className="relative overflow-hidden bg-ink-950 py-20 lg:py-28">
@@ -20,7 +19,7 @@ export function Contact() {
 
       <div className="container-x relative">
         {/* Heading */}
-        <div className="mx-auto max-w-2xl text-center">
+        <div className="mx-auto max-w-2xl text-center animate-fade-up">
           <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold text-gold-300">
             <span className="h-1.5 w-1.5 rounded-full bg-gold-400" />
             যোগাযোগ
@@ -34,13 +33,13 @@ export function Contact() {
         </div>
 
         {/* Big CTA buttons */}
-        <div ref={ref} className={`mt-8 grid gap-4 sm:grid-cols-2 sm:gap-5 reveal ${visible ? 'is-visible' : ''}`}>
+        <div ref={ref} className={`mt-8 grid gap-4 sm:grid-cols-3 sm:gap-5 stagger ${visible ? 'is-visible' : ''}`}>
           <a
             href={`tel:${BUSINESS.phoneTel}`}
-            className="group flex items-center justify-between gap-4 rounded-3xl bg-gradient-to-br from-royal-500 to-ink-700 p-7 shadow-xl transition-all hover:scale-[1.02]"
+            className="group flex items-center justify-between gap-4 rounded-3xl bg-gradient-to-br from-royal-500 to-ink-700 p-7 shadow-xl transition-all hover:scale-[1.02] hover:shadow-glow-gold"
           >
             <div className="flex items-center gap-4">
-              <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/15 text-white">
+              <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/15 text-white transition-transform duration-300 group-hover:scale-110">
                 <Phone className="h-7 w-7" />
               </span>
               <div>
@@ -57,10 +56,10 @@ export function Contact() {
             href={BUSINESS.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center justify-between gap-4 rounded-3xl bg-gradient-to-br from-emerald2-500 to-emerald2-700 p-7 shadow-xl transition-all hover:scale-[1.02]"
+            className="group flex items-center justify-between gap-4 rounded-3xl bg-gradient-to-br from-emerald2-500 to-emerald2-700 p-7 shadow-xl transition-all hover:scale-[1.02] hover:shadow-glow-emerald"
           >
             <div className="flex items-center gap-4">
-              <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/15 text-white">
+              <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/15 text-white transition-transform duration-300 group-hover:scale-110">
                 <MessageCircle className="h-7 w-7" />
               </span>
               <div>
@@ -72,26 +71,45 @@ export function Contact() {
               চ্যাট
             </span>
           </a>
+
+          <a
+            href={BUSINESS.facebookUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex items-center justify-between gap-4 rounded-3xl bg-gradient-to-br from-ink-700 to-ink-900 p-7 shadow-xl transition-all hover:scale-[1.02] hover:border-royal-400"
+          >
+            <div className="flex items-center gap-4">
+              <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/15 text-white transition-transform duration-300 group-hover:scale-110">
+                <Facebook className="h-7 w-7" />
+              </span>
+              <div>
+                <div className="text-sm text-white/70">Facebook পেজ ভিজিট করুন</div>
+                <div className="text-xl font-bold text-white">Achia Press</div>
+              </div>
+            </div>
+            <span className="rounded-full bg-white/15 px-4 py-2 text-sm font-bold text-white transition-colors group-hover:bg-white group-hover:text-ink-900">
+              ভিজিট
+            </span>
+          </a>
         </div>
 
         {/* Info + Map */}
-        <div className="mt-8 grid gap-6 lg:grid-cols-5">
+        <div ref={info.ref} className={`mt-8 grid gap-6 lg:grid-cols-5 stagger ${info.visible ? 'is-visible' : ''}`}>
           {/* Info box */}
           <div className="rounded-3xl border border-white/10 bg-white/5 p-7 backdrop-blur-md lg:col-span-2">
             <h3 className="text-lg font-bold text-white">যোগাযোগের ঠিকানা</h3>
             <div className="mt-5 space-y-5">
-              <div className="flex gap-4">
+              <div className="flex gap-4 transition-transform duration-300 hover:translate-x-1">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-royal-500/20 text-royal-300">
                   <MapPin className="h-5 w-5" />
                 </span>
                 <div>
                   <div className="text-sm font-semibold text-white">ঠিকানা</div>
                   <a href={GOOGLE_MAPS_SHORT_LINK} target="_blank" rel="noopener noreferrer" className="text-sm text-white/60 transition-colors hover:text-gold-300">{BUSINESS.addressBn}</a>
-                  <a href={GOOGLE_MAPS_SHORT_LINK} target="_blank" rel="noopener noreferrer" className="block text-xs text-white/40 transition-colors hover:text-gold-300">{BUSINESS.addressEn}</a>
                 </div>
               </div>
 
-              <div className="flex gap-4">
+              <div className="flex gap-4 transition-transform duration-300 hover:translate-x-1">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald2-500/20 text-emerald2-300">
                   <Phone className="h-5 w-5" />
                 </span>
@@ -103,7 +121,7 @@ export function Contact() {
                 </div>
               </div>
 
-              <div className="flex gap-4">
+              <div className="flex gap-4 transition-transform duration-300 hover:translate-x-1">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold-500/20 text-gold-300">
                   <Mail className="h-5 w-5" />
                 </span>
@@ -115,7 +133,7 @@ export function Contact() {
                 </div>
               </div>
 
-              <div className="flex gap-4">
+              <div className="flex gap-4 transition-transform duration-300 hover:translate-x-1">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-white/80">
                   <Clock className="h-5 w-5" />
                 </span>
@@ -125,10 +143,22 @@ export function Contact() {
                   <div className="text-xs text-white/40">শুক্রবার: বন্ধ</div>
                 </div>
               </div>
+
+              <div className="flex gap-4 transition-transform duration-300 hover:translate-x-1">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-royal-500/20 text-royal-300">
+                  <Facebook className="h-5 w-5" />
+                </span>
+                <div>
+                  <div className="text-sm font-semibold text-white">Facebook</div>
+                  <a href={BUSINESS.facebookUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-white/60 hover:text-white">
+                    আছিয়া প্রেস খুলনা
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* Map Section with Dual Implementation */}
+          {/* Map Section */}
           <div className="flex flex-col gap-3 lg:col-span-3">
             <div className="min-h-[350px] overflow-hidden rounded-3xl border border-white/10 shadow-xl">
               <iframe
@@ -141,13 +171,12 @@ export function Contact() {
                 referrerPolicy="no-referrer-when-downgrade"
               />
             </div>
-            
-            {/* Native App Launch Button using short link */}
+
             <a
               href={GOOGLE_MAPS_SHORT_LINK}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 py-3 text-sm font-medium text-white shadow-md transition-all hover:bg-white/10"
+              className="flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 py-3 text-sm font-medium text-white shadow-md transition-all hover:bg-white/10 hover:scale-[1.01]"
             >
               Google Maps App-এ সরাসরি দেখুন <ExternalLink className="h-4 w-4" />
             </a>

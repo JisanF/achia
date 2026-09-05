@@ -1,4 +1,4 @@
-import { Phone, MessageCircle, ChevronDown, Star, ShieldCheck, Clock, Award } from 'lucide-react';
+import { Phone, MessageCircle, ChevronDown, Star, ShieldCheck, Clock, Award, Facebook } from 'lucide-react';
 import { BUSINESS } from '@/data';
 
 const HERO_IMG =
@@ -23,7 +23,7 @@ export function Hero() {
         <div className="grid items-center gap-12 lg:grid-cols-2">
           {/* Left: copy */}
           <div className="text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 rounded-full border border-gold-400/30 bg-gold-400/10 px-4 py-1.5 text-sm font-medium text-gold-300">
+            <div className="inline-flex items-center gap-2 rounded-full border border-gold-400/30 bg-gold-400/10 px-4 py-1.5 text-sm font-medium text-gold-300 animate-fade-in">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold-400 opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-gold-400" />
@@ -31,17 +31,17 @@ export function Hero() {
               {BUSINESS.addressBn} · {BUSINESS.nameEn}
             </div>
 
-            <h1 className="mt-6 text-3xl font-bold leading-tight text-white text-balance sm:text-4xl lg:text-5xl">
+            <h1 className="mt-6 text-3xl font-bold leading-tight text-white text-balance animate-fade-up sm:text-4xl lg:text-5xl">
               আপনার ব্যবসার সেরা প্রচার ও প্রিন্টিং{' '}
               <span className="text-gradient-gold animate-shine">সমাধানের</span> আস্থার ঠিকানা
             </h1>
 
-            <p className="mt-5 text-lg leading-relaxed text-white/70 lg:max-w-xl">
+            <p className="mt-5 text-lg leading-relaxed text-white/70 animate-fade-up lg:max-w-xl" style={{ animationDelay: '150ms' }}>
               খুলনায় মানসম্মত এবং দ্রুততম সময়ের সকল প্রকার ডিজিটাল ও অফসেট প্রিন্টিং সেবা।
             </p>
 
             {/* CTAs */}
-            <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row lg:justify-start">
+            <div className="mt-8 flex flex-col items-center gap-3 animate-fade-up sm:flex-row lg:justify-start" style={{ animationDelay: '300ms' }}>
               <a href={BUSINESS.whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn-gold w-full sm:w-auto">
                 <MessageCircle className="h-5 w-5" />
                 সরাসরি অর্ডার বা কল করুন
@@ -50,12 +50,21 @@ export function Hero() {
                 <Phone className="h-5 w-5" />
                 {BUSINESS.phoneDisplay}
               </a>
+              <a
+                href={BUSINESS.facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                className="flex h-[52px] w-[52px] items-center justify-center rounded-full border-2 border-white/30 bg-white/5 text-white transition-all hover:border-white hover:bg-white/10 active:scale-95"
+              >
+                <Facebook className="h-5 w-5" />
+              </a>
             </div>
 
             {/* Badges */}
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 lg:justify-start">
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 animate-fade-up lg:justify-start" style={{ animationDelay: '450ms' }}>
               {BADGES.map((b) => (
-                <div key={b.bn} className="flex items-center gap-2 text-sm text-white/60">
+                <div key={b.bn} className="flex items-center gap-2 text-sm text-white/60 transition-colors hover:text-white/90">
                   <b.icon className="h-4 w-4 text-emerald2-400" />
                   {b.bn}
                 </div>
@@ -64,7 +73,7 @@ export function Hero() {
           </div>
 
           {/* Right: image */}
-          <div className="relative mx-auto max-w-md lg:max-w-none">
+          <div className="relative mx-auto max-w-md animate-fade-up lg:max-w-none" style={{ animationDelay: '200ms' }}>
             <div className="relative animate-float-slow">
               <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-tr from-royal-500/30 via-transparent to-emerald2-500/20 blur-2xl" />
               <div className="relative overflow-hidden rounded-[2rem] border border-white/10 shadow-2xl">
@@ -78,7 +87,7 @@ export function Hero() {
               </div>
 
               {/* Floating card */}
-              <div className="absolute -bottom-5 left-2 hidden rounded-2xl border border-white/10 bg-ink-900/90 p-4 shadow-xl backdrop-blur-md sm:block">
+              <div className="absolute -bottom-5 left-2 hidden rounded-2xl border border-white/10 bg-ink-900/90 p-4 shadow-xl backdrop-blur-md transition-transform duration-300 hover:-translate-y-1 sm:block">
                 <div className="flex items-center gap-3">
                   <div className="flex -space-x-1">
                     {[...Array(5)].map((_, i) => (
@@ -93,7 +102,7 @@ export function Hero() {
               </div>
 
               {/* Floating green dot */}
-              <div className="absolute -right-2 top-8 hidden rounded-2xl bg-emerald2-500 px-4 py-3 text-sm font-bold text-white shadow-glow-emerald sm:block">
+              <div className="absolute -right-2 top-8 hidden rounded-2xl bg-emerald2-500 px-4 py-3 text-sm font-bold text-white shadow-glow-emerald transition-transform duration-300 hover:scale-110 sm:block">
                 <span className="block text-2xl leading-none">২৪/৭</span>
                 <span className="text-xs font-medium">অর্ডার</span>
               </div>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { MessageCircle, X, Phone } from 'lucide-react';
+import { MessageCircle, X, Phone, Facebook } from 'lucide-react';
 import { BUSINESS } from '@/data';
 
 export function FloatingWhatsApp() {
@@ -21,7 +21,7 @@ export function FloatingWhatsApp() {
     >
       {/* Expanded mini-card */}
       {open && (
-        <div className="mb-1 w-64 overflow-hidden rounded-2xl border border-emerald2-200 bg-white shadow-2xl">
+        <div className="mb-1 w-64 overflow-hidden rounded-2xl border border-emerald2-200 bg-white shadow-2xl animate-fade-up">
           <div className="flex items-center justify-between bg-emerald2-500 px-4 py-3">
             <div className="flex items-center gap-2 text-white">
               <MessageCircle className="h-5 w-5" />
@@ -40,17 +40,25 @@ export function FloatingWhatsApp() {
                 href={BUSINESS.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-emerald2-500 px-3 py-2 text-sm font-bold text-white"
+                className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-emerald2-500 px-3 py-2 text-sm font-bold text-white transition-transform hover:scale-105"
               >
                 <MessageCircle className="h-4 w-4" /> WhatsApp
               </a>
               <a
                 href={`tel:${BUSINESS.phoneTel}`}
-                className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-royal-500 px-3 py-2 text-sm font-bold text-white"
+                className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-royal-500 px-3 py-2 text-sm font-bold text-white transition-transform hover:scale-105"
               >
                 <Phone className="h-4 w-4" /> কল
               </a>
             </div>
+            <a
+              href={BUSINESS.facebookUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 flex items-center justify-center gap-1.5 rounded-lg bg-ink-900 px-3 py-2 text-sm font-bold text-white transition-transform hover:scale-105"
+            >
+              <Facebook className="h-4 w-4" /> Facebook পেজ
+            </a>
           </div>
         </div>
       )}

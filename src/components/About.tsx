@@ -1,8 +1,7 @@
 import { BUSINESS, FEATURES } from '@/data';
 import { useReveal } from '@/hooks';
-import { MapPin, Phone, Mail, Clock, MessageCircle, ArrowRight } from 'lucide-react';
+import { ArrowRight, Facebook } from 'lucide-react';
 
-// Use production-safe Unsplash CDN parameters with explicit cross-origin policy
 const ABOUT_IMG_1 =
   'https://images.unsplash.com/photo-1562654501-a0ccc0fc3fb1?auto=format&fit=crop&w=800&q=80';
 const ABOUT_IMG_2 =
@@ -10,15 +9,16 @@ const ABOUT_IMG_2 =
 
 export function About() {
   const { ref, visible } = useReveal<HTMLDivElement>();
+  const copy = useReveal<HTMLDivElement>();
 
   return (
-    <section id="about" className="relative overflow-hidden bg-gradient-to-b from-white to-royal-50/40 py-20 lg:py-28 [&_.reveal]:opacity-100">
+    <section id="about" className="relative overflow-hidden bg-gradient-to-b from-white to-royal-50/40 py-20 lg:py-28">
       <div className="container-x relative">
         <div className="grid items-center gap-12 lg:grid-cols-2">
           {/* Images */}
-          <div ref={ref} className={`relative reveal ${visible ? 'is-visible' : ''}`}>
+          <div ref={ref} className={`relative reveal-left ${visible ? 'is-visible' : ''}`}>
             <div className="grid grid-cols-2 gap-4">
-              <div className="overflow-hidden rounded-3xl shadow-card">
+              <div className="overflow-hidden rounded-3xl shadow-card transition-transform duration-500 hover:scale-[1.03]">
                 <img
                   src={ABOUT_IMG_1}
                   alt="প্রিন্টিং প্রেস"
@@ -27,7 +27,7 @@ export function About() {
                   crossOrigin="anonymous"
                 />
               </div>
-              <div className="mt-8 overflow-hidden rounded-3xl shadow-card">
+              <div className="mt-8 overflow-hidden rounded-3xl shadow-card transition-transform duration-500 hover:scale-[1.03]">
                 <img
                   src={ABOUT_IMG_2}
                   alt="ভিজিটিং কার্ড"
@@ -39,7 +39,7 @@ export function About() {
             </div>
             {/* Badge */}
             <div className="mt-6 flex justify-center">
-              <div className="rounded-2xl border border-white/20 bg-ink-950/90 px-6 py-4 text-center shadow-xl backdrop-blur-md">
+              <div className="rounded-2xl border border-white/20 bg-ink-950/90 px-6 py-4 text-center shadow-xl backdrop-blur-md transition-transform duration-300 hover:scale-105">
                 <div className="text-2xl font-bold text-gold-400">১০+</div>
                 <div className="text-xs text-white/60">বছরের বিশ্বস্ত সেবা</div>
               </div>
@@ -47,7 +47,7 @@ export function About() {
           </div>
 
           {/* Copy */}
-          <div>
+          <div ref={copy.ref} className={`reveal-right ${copy.visible ? 'is-visible' : ''}`}>
             <span className="section-eyebrow">
               <span className="h-1.5 w-1.5 rounded-full bg-royal-500" />
               আমাদের সম্পর্কে
@@ -65,8 +65,8 @@ export function About() {
               {FEATURES.map((f) => {
                 const Icon = f.icon;
                 return (
-                  <div key={f.titleBn} className="flex gap-3 rounded-2xl border border-ink-100 bg-white p-4 shadow-soft">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald2-50 text-emerald2-600">
+                  <div key={f.titleBn} className="group flex gap-3 rounded-2xl border border-ink-100 bg-white p-4 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-card">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald2-50 text-emerald2-600 transition-all duration-300 group-hover:bg-emerald2-500 group-hover:text-white group-hover:scale-110">
                       <Icon className="h-5 w-5" />
                     </span>
                     <div>
@@ -78,15 +78,26 @@ export function About() {
               })}
             </div>
 
-            <a
-              href={BUSINESS.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group mt-8 inline-flex items-center gap-2 text-base font-bold text-royal-600 hover:text-royal-700"
-            >
-              আমাদের সাথে যোগাযোগ করুন
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </a>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <a
+                href={BUSINESS.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-2 text-base font-bold text-royal-600 hover:text-royal-700"
+              >
+                আমাদের সাথে যোগাযোগ করুন
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </a>
+              <a
+                href={BUSINESS.facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-2 text-base font-bold text-royal-600 hover:text-royal-700"
+              >
+                Facebook পেজ
+                <Facebook className="h-4 w-4 transition-transform group-hover:scale-110" />
+              </a>
+            </div>
           </div>
         </div>
       </div>

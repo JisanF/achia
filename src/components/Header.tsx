@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Phone, MessageCircle, Menu, X, Printer } from 'lucide-react';
+import { Phone, MessageCircle, Menu, X, Printer, Facebook } from 'lucide-react';
 import { BUSINESS } from '@/data';
 
 const NAV = [
@@ -87,6 +87,15 @@ export function Header({ activeId }: { activeId: string }) {
               <MessageCircle className="h-4 w-4" />
               WhatsApp
             </a>
+            <a
+              href={BUSINESS.facebookUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
+              className="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/10 px-3 py-2 text-white transition-all hover:bg-white/20 active:scale-95"
+            >
+              <Facebook className="h-4 w-4" />
+            </a>
           </div>
 
           {/* Mobile toggle */}
@@ -135,6 +144,15 @@ export function Header({ activeId }: { activeId: string }) {
               className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-emerald2-500 px-4 py-3 text-sm font-bold text-white"
             >
               <MessageCircle className="h-4 w-4" /> WhatsApp
+            </a>
+            <a
+              href={BUSINESS.facebookUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
+              className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm font-bold text-white"
+            >
+              <Facebook className="h-4 w-4" /> Facebook
             </a>
           </div>
         </nav>

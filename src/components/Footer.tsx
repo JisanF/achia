@@ -1,5 +1,5 @@
 import { BUSINESS } from '@/data';
-import { Printer, Phone, MessageCircle, MapPin, Mail } from 'lucide-react';
+import { Printer, Phone, MessageCircle, MapPin, Mail, Facebook } from 'lucide-react';
 
 export function Footer() {
   return (
@@ -21,6 +21,33 @@ export function Footer() {
               খুলনায় মানসম্মত ও দ্রুততম সময়ের সকল প্রকার ডিজিটাল ও অফসেট প্রিন্টিং সেবা।
               আপনার ব্যবসার সেরা প্রচারের আস্থার ঠিকানা।
             </p>
+            <div className="mt-4 flex items-center gap-3">
+              <a
+                href={BUSINESS.facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white transition-all hover:bg-royal-500 hover:scale-110 active:scale-95"
+              >
+                <Facebook className="h-5 w-5" />
+              </a>
+              <a
+                href={BUSINESS.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+                className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white transition-all hover:bg-emerald2-500 hover:scale-110 active:scale-95"
+              >
+                <MessageCircle className="h-5 w-5" />
+              </a>
+              <a
+                href={`tel:${BUSINESS.phoneTel}`}
+                aria-label="Phone"
+                className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white transition-all hover:bg-gold-500 hover:scale-110 active:scale-95"
+              >
+                <Phone className="h-5 w-5" />
+              </a>
+            </div>
           </div>
 
           {/* Quick links */}
@@ -64,6 +91,12 @@ export function Footer() {
                 <MessageCircle className="h-4 w-4 shrink-0 text-emerald2-400" />
                 <a href={BUSINESS.whatsappUrl} target="_blank" rel="noopener noreferrer" className="text-white/50 hover:text-white">
                   WhatsApp: {BUSINESS.whatsapp}
+                </a>
+              </li>
+              <li className="flex items-center gap-3">
+                <Facebook className="h-4 w-4 shrink-0 text-royal-400" />
+                <a href={BUSINESS.facebookUrl} target="_blank" rel="noopener noreferrer" className="text-white/50 hover:text-white">
+                  Facebook পেজ
                 </a>
               </li>
             </ul>

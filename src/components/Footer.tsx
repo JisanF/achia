@@ -108,7 +108,7 @@ export function Footer() {
           <p className="text-sm text-white/40">
             © {new Date().getFullYear()} {BUSINESS.nameBn} ({BUSINESS.nameEn})। সর্বস্বত্ব সংরক্ষিত।
           </p>
-          <p className="text-xs text-white/30">খুলনা, বাংলাদেশ</p>
+          <p className="text-xs text-white/30">খুলনা, বাংলাদেশ 🇧🇩</p>
         </div>
       </div>
     </footer>

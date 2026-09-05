@@ -1,5 +1,5 @@
 import { BUSINESS, FEATURES } from '@/data';
-import { useReveal } from '@/hooks';
+import { useReveal, useParallax } from '@/hooks';
 import { ArrowRight, Facebook } from 'lucide-react';
 
 const ABOUT_IMG_1 =
@@ -10,6 +10,8 @@ const ABOUT_IMG_2 =
 export function About() {
   const { ref, visible } = useReveal<HTMLDivElement>();
   const copy = useReveal<HTMLDivElement>();
+  const img1 = useParallax<HTMLDivElement>(0.12);
+  const img2 = useParallax<HTMLDivElement>(-0.12);
 
   return (
     <section id="about" className="relative overflow-hidden bg-gradient-to-b from-white to-royal-50/40 py-20 lg:py-28">
@@ -18,7 +20,7 @@ export function About() {
           {/* Images */}
           <div ref={ref} className={`relative reveal-left ${visible ? 'is-visible' : ''}`}>
             <div className="grid grid-cols-2 gap-4">
-              <div className="overflow-hidden rounded-3xl shadow-card transition-transform duration-500 hover:scale-[1.03]">
+              <div ref={img1.ref} className="overflow-hidden rounded-3xl shadow-card transition-transform duration-500 will-change-transform hover:scale-[1.03]" style={{ transform: `translateY(${img1.offset}px)` }}>
                 <img
                   src={ABOUT_IMG_1}
                   alt="প্রিন্টিং প্রেস"
@@ -27,7 +29,7 @@ export function About() {
                   crossOrigin="anonymous"
                 />
               </div>
-              <div className="mt-8 overflow-hidden rounded-3xl shadow-card transition-transform duration-500 hover:scale-[1.03]">
+              <div ref={img2.ref} className="mt-8 overflow-hidden rounded-3xl shadow-card transition-transform duration-500 will-change-transform hover:scale-[1.03]" style={{ transform: `translateY(${img2.offset}px)` }}>
                 <img
                   src={ABOUT_IMG_2}
                   alt="ভিজিটিং কার্ড"

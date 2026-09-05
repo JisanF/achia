@@ -46,6 +46,41 @@ export function useReveal<T extends HTMLElement = HTMLDivElement>() {
   return { ref, visible };
 }
 
+export function useParallax<T extends HTMLElement = HTMLDivElement>(speed = 0.3) {
+  const ref = useRef<T>(null);
+  const [offset, setOffset] = useState(0);
+
+  useEffect(() => {
+    let ticking = false;
+    const update = () => {
+      const el = ref.current;
+      if (!el) { ticking = false; return; }
+      const rect = el.getBoundingClientRect();
+      const windowHeight = window.innerHeight;
+      const elementCenter = rect.top + rect.height / 2;
+      const viewportCenter = windowHeight / 2;
+      const distance = elementCenter - viewportCenter;
+      setOffset(distance * speed);
+      ticking = false;
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        requestAnimationFrame(update);
+        ticking = true;
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [speed]);
+
+  return { ref, offset };
+}
+
 export function useScrollProgress() {
   const [progress, setProgress] = useState(0);
 

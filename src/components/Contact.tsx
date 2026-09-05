@@ -1,6 +1,6 @@
 import { BUSINESS } from '@/data';
 import { Phone, MessageCircle, MapPin, Mail, Clock, ExternalLink, Facebook } from 'lucide-react';
-import { useReveal } from '@/hooks';
+import { useReveal, useParallax } from '@/hooks';
 
 const MAPS_EMBED_URL =
   'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d919.342996878807!2d89.5634354!3d22.8134826!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjLCsDQ4JzQ4LjUiTiA4OcKwMzMnNDguNCJF!5e0!3m2!1sen!2sbd';
@@ -10,12 +10,14 @@ const GOOGLE_MAPS_SHORT_LINK = 'https://maps.app.goo.gl/zC6E3wVRUkc52qjf9';
 export function Contact() {
   const { ref, visible } = useReveal<HTMLDivElement>();
   const info = useReveal<HTMLDivElement>();
+  const orb1 = useParallax<HTMLDivElement>(0.2);
+  const orb2 = useParallax<HTMLDivElement>(-0.2);
 
   return (
     <section id="contact" className="relative overflow-hidden bg-ink-950 py-20 lg:py-28">
       <div className="absolute inset-0 bg-grid opacity-30" />
-      <div className="absolute -left-32 top-1/4 h-96 w-96 rounded-full bg-royal-500/15 blur-3xl" />
-      <div className="absolute -right-32 bottom-1/4 h-96 w-96 rounded-full bg-emerald2-500/15 blur-3xl" />
+      <div ref={orb1.ref} className="absolute -left-32 top-1/4 h-96 w-96 rounded-full bg-royal-500/15 blur-3xl will-change-transform" style={{ transform: `translateY(${orb1.offset}px)` }} />
+      <div ref={orb2.ref} className="absolute -right-32 bottom-1/4 h-96 w-96 rounded-full bg-emerald2-500/15 blur-3xl will-change-transform" style={{ transform: `translateY(${orb2.offset}px)` }} />
 
       <div className="container-x relative">
         {/* Heading */}

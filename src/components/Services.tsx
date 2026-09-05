@@ -1,16 +1,18 @@
 import { BUSINESS, SERVICES, STATS } from '@/data';
-import { useReveal } from '@/hooks';
+import { useReveal, useParallax } from '@/hooks';
 import { CircleCheck as CheckCircle2, ArrowUpRight } from 'lucide-react';
 
 export function Services() {
   const { ref, visible } = useReveal<HTMLDivElement>();
   const heading = useReveal<HTMLDivElement>();
+  const orb1 = useParallax<HTMLDivElement>(0.25);
+  const orb2 = useParallax<HTMLDivElement>(-0.2);
 
   return (
     <section id="services" className="relative overflow-hidden bg-white py-20 lg:py-28">
       <div className="absolute inset-0 bg-dots opacity-60" />
-      <div className="absolute -right-40 top-20 h-80 w-80 rounded-full bg-royal-100/60 blur-3xl" />
-      <div className="absolute -left-40 bottom-20 h-80 w-80 rounded-full bg-emerald2-100/50 blur-3xl" />
+      <div ref={orb1.ref} className="absolute -right-40 top-20 h-80 w-80 rounded-full bg-royal-100/60 blur-3xl will-change-transform" style={{ transform: `translateY(${orb1.offset}px)` }} />
+      <div ref={orb2.ref} className="absolute -left-40 bottom-20 h-80 w-80 rounded-full bg-emerald2-100/50 blur-3xl will-change-transform" style={{ transform: `translateY(${orb2.offset}px)` }} />
 
       <div className="container-x relative">
         {/* Heading */}

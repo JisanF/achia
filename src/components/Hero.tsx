@@ -1,5 +1,6 @@
 import { Phone, MessageCircle, ChevronDown, Star, ShieldCheck, Clock, Award, Facebook } from 'lucide-react';
 import { BUSINESS } from '@/data';
+import { useParallax } from '@/hooks';
 
 const HERO_IMG =
   'https://images.pexels.com/photos/19316517/pexels-photo-19316517.png?auto=compress&cs=tinysrgb&h=900&w=1200';
@@ -11,13 +12,18 @@ const BADGES = [
 ];
 
 export function Hero() {
+  const orb1 = useParallax<HTMLDivElement>(0.4);
+  const orb2 = useParallax<HTMLDivElement>(-0.3);
+  const orb3 = useParallax<HTMLDivElement>(0.2);
+  const img = useParallax<HTMLDivElement>(0.15);
+
   return (
     <section id="home" className="relative overflow-hidden bg-ink-950 pt-28 pb-20 sm:pt-32 lg:pt-36">
       {/* Background layers */}
       <div className="absolute inset-0 bg-grid opacity-40" />
-      <div className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-royal-500/20 blur-3xl" />
-      <div className="absolute -left-32 top-1/3 h-96 w-96 rounded-full bg-emerald2-500/15 blur-3xl" />
-      <div className="absolute bottom-0 left-1/2 h-64 w-[600px] -translate-x-1/2 rounded-full bg-gold-500/10 blur-3xl" />
+      <div ref={orb1.ref} className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-royal-500/20 blur-3xl will-change-transform" style={{ transform: `translateY(${orb1.offset}px)` }} />
+      <div ref={orb2.ref} className="absolute -left-32 top-1/3 h-96 w-96 rounded-full bg-emerald2-500/15 blur-3xl will-change-transform" style={{ transform: `translateY(${orb2.offset}px)` }} />
+      <div ref={orb3.ref} className="absolute bottom-0 left-1/2 h-64 w-[600px] -translate-x-1/2 rounded-full bg-gold-500/10 blur-3xl will-change-transform" style={{ transform: `translate(-50%, ${orb3.offset}px)` }} />
 
       <div className="container-x relative">
         <div className="grid items-center gap-12 lg:grid-cols-2">
@@ -73,7 +79,7 @@ export function Hero() {
           </div>
 
           {/* Right: image */}
-          <div className="relative mx-auto max-w-md animate-fade-up lg:max-w-none" style={{ animationDelay: '200ms' }}>
+          <div ref={img.ref} className="relative mx-auto max-w-md animate-fade-up will-change-transform lg:max-w-none" style={{ transform: `translateY(${img.offset}px)`, animationDelay: '200ms' }}>
             <div className="relative animate-float-slow">
               <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-tr from-royal-500/30 via-transparent to-emerald2-500/20 blur-2xl" />
               <div className="relative overflow-hidden rounded-[2rem] border border-white/10 shadow-2xl">

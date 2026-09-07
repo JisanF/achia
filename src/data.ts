@@ -14,7 +14,7 @@ export const BUSINESS = {
   addressBn: '২৪, বেনী বাবু রোড, খুলনা',
   phoneDisplay: 'Call ☎️',
   phoneTel: '01711271896',
-  email: 'mail now! 📬',
+  email: 'achiacomputer@gmail.com',
   whatsapp: 'message 💬',
   whatsappUrl: 'https://wa.me/8801711271896',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=24+Beni+Babu+Road+Khulna+Bangladesh',

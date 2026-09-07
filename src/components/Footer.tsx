@@ -121,7 +121,7 @@ export function Footer() {
             <span className="creator-logo" aria-hidden="true">
               <span className="creator-logo-letter">☠️</span>
             </span>
-            <span className="text-sm font-medium">Creator<span className="text-white">website</span></span>
+            <span className="text-sm font-medium">Creator <span className="text-white">website</span></span>
             <ArrowUpRight className="h-4 w-4 text-royal-300 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </a>
         </div>

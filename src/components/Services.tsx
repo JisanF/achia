@@ -46,7 +46,7 @@ export function Services() {
             return (
               <article
                 key={s.titleBn}
-                className="group relative overflow-hidden rounded-3xl border border-ink-100 bg-white p-7 shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:border-royal-200 hover:shadow-card"
+                className="motion-card group relative overflow-hidden rounded-3xl border border-ink-100 bg-white p-7 shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:border-royal-200 hover:shadow-card"
               >
                 {/* hover gradient */}
                 <div className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-royal-500 to-emerald2-500 transition-transform duration-500 group-hover:scale-x-100" />

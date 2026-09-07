@@ -10,6 +10,7 @@ const ABOUT_IMG_2 =
 export function About() {
   const { ref, visible } = useReveal<HTMLDivElement>();
   const copy = useReveal<HTMLDivElement>();
+  const features = useReveal<HTMLDivElement>();
   const img1 = useParallax<HTMLDivElement>(0.12);
   const img2 = useParallax<HTMLDivElement>(-0.12);
 
@@ -63,11 +64,11 @@ export function About() {
               ব্যক্তিগত গ্রাহকের প্রচার ও প্রিন্টিং সমাধানে নিরলসভাবে কাজ করে যাচ্ছি।
             </p>
 
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            <div ref={features.ref} className={`mt-8 grid gap-4 sm:grid-cols-2 stagger ${features.visible ? 'is-visible' : ''}`}>
               {FEATURES.map((f) => {
                 const Icon = f.icon;
                 return (
-                  <div key={f.titleBn} className="group flex gap-3 rounded-2xl border border-ink-100 bg-white p-4 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-card">
+                  <div key={f.titleBn} className="motion-card group flex gap-3 rounded-2xl border border-ink-100 bg-white p-4 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-card">
                     <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald2-50 text-emerald2-600 transition-all duration-300 group-hover:bg-emerald2-500 group-hover:text-white group-hover:scale-110">
                       <Icon className="h-5 w-5" />
                     </span>

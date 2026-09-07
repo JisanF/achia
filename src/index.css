@@ -5,6 +5,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 88px;
   }
   body {
     font-family: 'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif;
@@ -99,7 +100,11 @@
     -webkit-text-fill-color: transparent;
   }
 
-  /* Scroll progress bar */
+  .motion-card {
+    will-change: transform, box-shadow;
+    transform: translateZ(0);
+  }
+
   .logo-orbit {
     position: relative;
     isolation: isolate;
@@ -114,15 +119,6 @@
     animation: orbit-glow 4s ease-in-out infinite;
   }
 
-  .scroll-progress {
-    position: fixed;
-    top: 0;
-    left: 0;
-    height: 3px;
-    z-index: 60;
-    background: linear-gradient(90deg, #fbbf24, #06b6d4);
-    transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  }
 }
 
 @keyframes slide-in-left {
@@ -136,6 +132,47 @@
 @keyframes orbit-glow {
   0%, 100% { transform: scale(0.96); opacity: 0.45; }
   50% { transform: scale(1.08); opacity: 0.95; }
+}
+
+.creator-logo {
+  position: relative;
+  display: inline-flex;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  border-radius: 9999px;
+  background: #050b19;
+  color: #fff;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 5px 18px rgba(0, 0, 0, 0.24);
+}
+.creator-logo::before,
+.creator-logo::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  z-index: -1;
+  border-radius: inherit;
+  background: conic-gradient(from 0deg, transparent 0deg, #22d3ee 90deg, transparent 160deg, #fbbf24 245deg, transparent 320deg);
+  animation: creator-spiral 3.4s linear infinite;
+}
+.creator-logo::after {
+  inset: -7px;
+  opacity: 0.34;
+  filter: blur(3px);
+  animation-duration: 5s;
+  animation-direction: reverse;
+}
+.creator-logo-letter {
+  font-family: Arial, sans-serif;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1;
+  transform: translateY(-1px);
+}
+@keyframes creator-spiral {
+  to { transform: rotate(360deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {

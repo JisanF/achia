@@ -1,5 +1,5 @@
 import { BUSINESS } from '@/data';
-import { Phone, MessageCircle, MapPin, Mail, Facebook } from 'lucide-react';
+import { Phone, MessageCircle, MapPin, Mail, Facebook, ArrowUpRight } from 'lucide-react';
 
 export function Footer() {
   return (
@@ -108,7 +108,22 @@ export function Footer() {
           <p className="text-sm text-white/40">
             © {new Date().getFullYear()} {BUSINESS.nameBn} ({BUSINESS.nameEn})। সর্বস্বত্ব সংরক্ষিত।
           </p>
-          <p className="text-xs text-white/30">খুলনা, বাংলাদেশ 🇧🇩</p>
+          <p className="text-xs text-white/30">খুলনা, বাংলাদেশ</p>
+        </div>
+
+        <div className="mt-10 flex justify-center border-t border-white/10 pt-8">
+          <a
+            href="https://elyntric.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="creator-credit group inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2.5 text-white/70 transition-all duration-300 hover:border-royal-400/50 hover:bg-white/[0.08] hover:text-white"
+          >
+            <span className="creator-logo" aria-hidden="true">
+              <span className="creator-logo-letter">e</span>
+            </span>
+            <span className="text-sm font-medium">Created by <span className="text-white">elyntric</span></span>
+            <ArrowUpRight className="h-4 w-4 text-royal-300 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </a>
         </div>
       </div>
     </footer>

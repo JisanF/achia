@@ -5,17 +5,14 @@ import { About } from '@/components/About';
 import { Contact } from '@/components/Contact';
 import { Footer } from '@/components/Footer';
 import { FloatingWhatsApp } from '@/components/FloatingWhatsApp';
-import { useScrollSpy, useScrollProgress } from '@/hooks';
+import { useScrollSpy } from '@/hooks';
 
 const SECTION_IDS = ['home', 'services', 'about', 'contact'];
 
 function App() {
   const activeId = useScrollSpy(SECTION_IDS);
-  const progress = useScrollProgress();
-
   return (
     <div className="min-h-screen overflow-x-hidden bg-white font-bengali">
-      <div className="scroll-progress" style={{ width: `${progress}%` }} />
       <Header activeId={activeId} />
       <main>
         <Hero />
